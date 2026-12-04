@@ -1,0 +1,35 @@
+/* Colour tokens of the components, and the sources Tailwind has to scan for their classes.
+   Override the --ui-* variables to map them onto an application's own palette. */
+@source "./";
+
+:root {
+  --ui-panel: #ffffff;
+  --ui-text: #1b1f24;
+  --ui-muted: #667080;
+  --ui-line: #e3e6ea;
+  --ui-accent: #3b6fd8;
+  --ui-on-accent: #ffffff;
+  --ui-good: #1a7a43;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-panel: #1a1f25;
+    --ui-text: #e6e9ed;
+    --ui-muted: #97a1ae;
+    --ui-line: #2a313a;
+    --ui-accent: #6d9bff;
+    --ui-on-accent: #0d1420;
+    --ui-good: #4cc27f;
+  }
+}
+
+@theme inline {
+  --color-ui-panel: var(--ui-panel);
+  --color-ui-text: var(--ui-text);
+  --color-ui-muted: var(--ui-muted);
+  --color-ui-line: var(--ui-line);
+  --color-ui-accent: var(--ui-accent);
+  --color-ui-on-accent: var(--ui-on-accent);
+  --color-ui-good: var(--ui-good);
+}

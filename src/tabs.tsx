@@ -1,0 +1,76 @@
+import { Tabs as TabsPrimitive } from "radix-ui"
+import type { ReactNode } from "react"
+import { cn } from "./cn"
+
+export type TabItem = {
+  id: string
+  title: ReactNode
+  /** Tooltip of the tab. */
+  hint?: string
+  /** Decoration before the title, such as a status dot. */
+  marker?: ReactNode
+  /** Read by screen readers after the title, for what the marker shows. */
+  srText?: string
+}
+
+export type TabsProps = {
+  items: TabItem[]
+  selected: string
+  onSelect: (id: string) => void
+  /** Accessible name of the tab list. */
+  label: string
+  className?: string
+  panelClassName?: string
+  /** Content of the selected tab. */
+  children: ReactNode
+}
+
+const TAB = cn(
+  "flex-none inline-flex items-center gap-1.75 px-4.5 py-2.25 -mb-px cursor-pointer [font:inherit]",
+  "rounded-none rounded-t-[10px] bg-transparent text-ui-muted border border-solid border-transparent border-b-0",
+  "data-[state=inactive]:hover:bg-[color-mix(in_srgb,var(--color-ui-panel)_60%,transparent)]",
+  "data-[state=inactive]:hover:text-ui-text",
+  "data-[state=active]:bg-ui-panel data-[state=active]:border-ui-line",
+  "data-[state=active]:border-b data-[state=active]:border-b-ui-panel",
+  "data-[state=active]:text-ui-text data-[state=active]:font-semibold",
+  "data-[state=active]:shadow-[inset_0_2px_0_var(--color-ui-accent)]",
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ui-accent focus-visible:outline-offset-2"
+)
+
+/** Controlled tab strip with the panel of the selected tab; arrow keys move the selection. */
+export function Tabs(props: TabsProps) {
+  const { items, selected, onSelect, label, className, panelClassName, children } = props
+  return (
+    <TabsPrimitive.Root value={selected} onValueChange={onSelect} className={className}>
+      <TabsPrimitive.List
+        aria-label={label}
+        className="relative z-1 flex gap-0.5 -mb-px px-2 pb-px overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map((item) => (
+          <TabsPrimitive.Trigger
+            key={item.id}
+            value={item.id}
+            title={item.hint}
+            // Clicking the tab that is open by default reports it too.
+            onClick={() => onSelect(item.id)}
+            className={TAB}
+          >
+            {item.marker}
+            {item.title}
+            {item.srText && <span className="sr-only">, {item.srText}</span>}
+          </TabsPrimitive.Trigger>
+        ))}
+      </TabsPrimitive.List>
+      <TabsPrimitive.Content
+        value={selected}
+        tabIndex={undefined}
+        className={cn(
+          "bg-ui-panel border border-solid border-ui-line rounded-xl rounded-tl-none p-4",
+          panelClassName
+        )}
+      >
+        {children}
+      </TabsPrimitive.Content>
+    </TabsPrimitive.Root>
+  )
+}
