@@ -26,7 +26,7 @@ export function Switch(props: SwitchProps) {
         onCheckedChange={onCheckedChange}
         className={cn(
           "flex-none relative w-9 h-5 m-0 p-0 rounded-full border border-solid cursor-pointer [transition:background_.15s]",
-          "border-ui-line bg-[color-mix(in_srgb,var(--color-ui-muted)_40%,transparent)]",
+          "border-ui-line bg-[color-mix(in_srgb,var(--ui-muted)_40%,transparent)]",
           "data-[state=checked]:bg-ui-good data-[state=checked]:border-ui-good",
           "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ui-accent focus-visible:outline-offset-2",
           "disabled:opacity-50 disabled:cursor-default"

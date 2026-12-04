@@ -21,7 +21,6 @@ export function Button({ variant = "default", asChild, className, type, ...props
       type={asChild ? type : (type ?? "button")}
       className={cn(
         "inline-block rounded-lg border border-solid px-2.5 py-1.5 [font:inherit] no-underline cursor-pointer",
-        "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ui-accent focus-visible:outline-offset-2",
         "disabled:opacity-60 disabled:cursor-progress",
         VARIANTS[variant],
         className
