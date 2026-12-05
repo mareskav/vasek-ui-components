@@ -5,10 +5,11 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26"
   },
   "exports": {
     ".": "./src/index.ts",
+    "./cn": "./src/cn.ts",
     "./theme.css": "./src/theme.css"
   },
   "files": [

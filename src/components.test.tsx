@@ -37,6 +37,24 @@ describe("Switch", () => {
 })
 
 describe("Tabs", () => {
+  it("links tabs and panel through the id prefix", () => {
+    const html = renderToStaticMarkup(
+      <Tabs
+        label="Views"
+        idPrefix="v"
+        selected="a"
+        onSelect={noop}
+        items={[{ id: "a", title: "A" }]}
+      >
+        x
+      </Tabs>
+    )
+    expect(html).toContain('id="v-tab-a"')
+    expect(html).toContain('aria-controls="v-panel-a"')
+    expect(html).toContain('id="v-panel-a"')
+    expect(html).toContain('aria-labelledby="v-tab-a"')
+  })
+
   it("renders the selected panel and the hidden state text", () => {
     const html = renderToStaticMarkup(
       <Tabs
