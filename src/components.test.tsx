@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { Button, cn, Switch, Tabs } from "./index"
+import { Badge, Button, Card, cn, Switch, Tabs } from "./index"
 
 const noop = () => {}
 
@@ -73,5 +73,25 @@ describe("Tabs", () => {
     expect(html).toContain("panel body")
     expect(html).toContain(", needs attention")
     expect(html.match(/aria-selected="true"/g)).toHaveLength(1)
+  })
+})
+
+describe("Card", () => {
+  it("renders a div by default and styles the child with asChild", () => {
+    expect(renderToStaticMarkup(<Card>x</Card>)).toMatch(/^<div [^>]*class="[^"]*bg-ui-panel/)
+    const html = renderToStaticMarkup(
+      <Card asChild className="p-2">
+        <article>x</article>
+      </Card>
+    )
+    expect(html).toMatch(/^<article [^>]*class="/)
+    expect(html).toContain("p-2")
+    expect(html).not.toContain("p-6")
+  })
+})
+
+describe("Badge", () => {
+  it("renders a span with the given text", () => {
+    expect(renderToStaticMarkup(<Badge>Live</Badge>)).toMatch(/^<span [^>]*>Live<\/span>$/)
   })
 })

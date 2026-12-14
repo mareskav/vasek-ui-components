@@ -1,7 +1,7 @@
 # vasek-ui-components
 
 Small React components on [Radix](https://www.radix-ui.com/) and Tailwind CSS 4: `Button`,
-`Switch`, `Tabs` and the `cn` class helper. Shipped as TypeScript source; the application
+`Switch`, `Tabs`, `Card`, `Badge` and the `cn` class helper. Shipped as TypeScript source; the application
 compiles it. Only generic components live here, with no application data or texts.
 
 ## Use
@@ -16,7 +16,7 @@ npm install github:mareskav/vasek-ui-components#<commit>
 ```
 
 ```tsx
-import { Button, Switch, Tabs } from "vasek-ui-components"
+import { Badge, Button, Card, Switch, Tabs } from "vasek-ui-components"
 ```
 
 - `react`, `react-dom`, `radix-ui` and `tailwindcss` are peer dependencies.
