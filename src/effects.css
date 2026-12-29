@@ -29,18 +29,24 @@
     animation: ui-arrive 0.76s cubic-bezier(0.16, 1, 0.3, 1) var(--ui-delay, 0ms) backwards;
   }
 
-  /* Ends on its own: a finished image may be covering it. */
+  /* A moving transform costs no repaint. It ends on its own, below any content. */
   .ui-skeleton {
-    background-image: linear-gradient(
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .ui-skeleton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
       90deg,
       transparent,
       color-mix(in srgb, var(--ui-accent) 16%, transparent),
       transparent
     );
-    background-size: 220% 100%;
-    background-repeat: no-repeat;
-    background-position: 180% 0;
-    animation: ui-shimmer 1.45s ease-in-out 8;
+    animation: ui-shimmer 1.45s ease-in-out 8 both;
   }
 
   .ui-typewriter-text {
@@ -82,8 +88,11 @@
 }
 
 @keyframes ui-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
   to {
-    background-position: -80% 0;
+    transform: translateX(100%);
   }
 }
 
