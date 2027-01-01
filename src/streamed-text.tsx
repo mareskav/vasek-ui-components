@@ -54,14 +54,16 @@ export function StreamedText({ lines, offsetTop = 0, className, ...props }: Stre
     if (!parent) return
     // Out of sight the text is reset and held at its start, so nothing flashes on the way back.
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Several records can arrive at once; the last one is the present.
+        const entry = entries[entries.length - 1]
         if (!entry.isIntersecting) {
           setReplay((now) => (now.held ? now : { run: now.run + 1, held: true }))
-        } else if (entry.intersectionRatio >= 0.9) {
+        } else if (entry.isIntersecting) {
           setReplay((now) => (now.held ? { ...now, held: false } : now))
         }
       },
-      { rootMargin: `-${offsetTop}px 0px 0px 0px`, threshold: [0, 0.9] }
+      { rootMargin: `-${offsetTop}px 0px 0px 0px`, threshold: 0 }
     )
     observer.observe(parent)
     return () => observer.disconnect()
