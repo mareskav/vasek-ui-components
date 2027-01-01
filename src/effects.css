@@ -49,8 +49,9 @@
     calc(var(--ui-seam) - var(--ui-slant) - 1.5px) 100%
   );
 }
+/* The handle stays whole and reachable when the seam is pushed to an edge. */
 .ui-split-handle {
-  left: var(--ui-seam);
+  left: clamp(1.75rem, var(--ui-seam), 100% - 1.75rem);
   translate: -50% -50%;
 }
 
