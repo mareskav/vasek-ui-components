@@ -14,6 +14,15 @@ application data or texts.
 | `Reveal`, `Backdrop`, `Skeleton`, `Typewriter`                                                                                 | light motion, needs `effects.css`                                                        |
 | `cn`, `themeScript`                                                                                                            | class helper; inline script that sets the theme before the first paint                   |
 
+`StreamedText`, `PointerGlow` and the `aurora` backdrop need `effects.css`. Render
+`PointerGlow` after `Backdrop`, which would otherwise cover it. Their variables:
+
+- `--ui-glow-1` to `--ui-glow-4`, `--ui-glow-opacity`, `--ui-glow-size`, `--ui-glow-x`,
+  `--ui-glow-y`
+- `--ui-aurora-1a` to `--ui-aurora-3c`, `--ui-backdrop-strength`
+
+The default strengths are low on purpose. Check the contrast of your text after raising them.
+
 ## Use
 
 ```sh

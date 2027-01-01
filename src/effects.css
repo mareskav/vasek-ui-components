@@ -81,7 +81,7 @@
   --ui-tone-c: var(--ui-aurora-3c, #84cc16);
 }
 .ui-aurora-scene i {
-  --ui-strength: var(--ui-backdrop-strength, 30%);
+  --ui-strength: var(--ui-backdrop-strength, 16%);
   position: absolute;
   width: 90vmax;
   height: 55vmax;
@@ -123,7 +123,7 @@
   pointer-events: none;
   translate: calc(var(--ui-glow-x, 72vw) - var(--ui-size) / 2)
     calc(var(--ui-glow-y, 28vh) - var(--ui-size) / 2);
-  opacity: var(--ui-glow-opacity, 0.6);
+  opacity: var(--ui-glow-opacity, 0.18);
   mask: radial-gradient(closest-side, #000, rgb(0 0 0 / 45%) 45%, transparent);
 }
 .ui-pointer-glow::before {
