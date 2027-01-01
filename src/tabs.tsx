@@ -36,7 +36,7 @@ const TAB = cn(
   "data-[state=active]:border-b data-[state=active]:border-b-ui-panel",
   "data-[state=active]:text-ui-text data-[state=active]:font-semibold",
   "data-[state=active]:shadow-[inset_0_2px_0_var(--ui-accent)]",
-  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ui-accent focus-visible:outline-offset-2"
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ui-accent focus-visible:-outline-offset-3" // inside: the scrolling list would clip it
 )
 
 /** Controlled tab strip with the panel of the selected tab; arrow keys move the selection. */

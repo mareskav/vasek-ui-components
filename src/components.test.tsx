@@ -18,6 +18,7 @@ import {
   SiteHeader,
   Skeleton,
   SkipLink,
+  SplitView,
   StatCard,
   Switch,
   Tabs,
@@ -259,6 +260,25 @@ describe("Typewriter", () => {
     const html = renderToStaticMarkup(<Typewriter>Developer</Typewriter>)
     expect(html.match(/Developer/g)).toHaveLength(1)
     expect(html).toContain("--ui-steps:9")
+  })
+})
+
+describe("SplitView", () => {
+  it("keeps both layers in the page and describes the position of the seam", () => {
+    const html = renderToStaticMarkup(
+      <SplitView
+        front={<p>surface</p>}
+        back={<p>structure</p>}
+        label="Move the seam"
+        defaultValue={140}
+        valueText={(percent) => `${percent} % surface`}
+      />
+    )
+    expect(html).toContain("surface</p>")
+    expect(html).toContain("structure</p>")
+    expect(html).toContain("--ui-split:100%")
+    expect(html).toContain('aria-label="Move the seam"')
+    expect(html).toContain('aria-valuetext="100 % surface"')
   })
 })
 

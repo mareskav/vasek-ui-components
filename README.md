@@ -9,6 +9,7 @@ application data or texts.
 | `Button`, `Switch`, `Tabs`, `ThemeToggle`                                                                                      | controls; `Button` has `size="lg"` for the main actions of a page          |
 | `Card`, `ProjectCard`, `StatCard`, `Badge`, `Tag`                                                                              | panels and labels: `Badge` for a status, `Tag` for a keyword               |
 | `Container`, `Section`, `Heading`, `SiteHeader`, `SiteFooter`, `NavLink`, `SectionNav`, `SegmentedNav`, `SkipLink`, `TextLink` | page layout and navigation; `SectionNav` highlights the section being read |
+| `SplitView`                                                                                                                    | two layers with a seam one can drag; needs `effects.css`                   |
 | `Reveal`, `Backdrop`, `Skeleton`, `Typewriter`                                                                                 | light motion, needs `effects.css`                                          |
 | `cn`, `themeScript`                                                                                                            | class helper; inline script that sets the theme before the first paint     |
 
