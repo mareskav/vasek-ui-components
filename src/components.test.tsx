@@ -7,8 +7,10 @@ import {
   Card,
   cn,
   Container,
+  CopyButton,
   Heading,
   NavLink,
+  PointerGlow,
   ProjectCard,
   Reveal,
   Section,
@@ -20,6 +22,7 @@ import {
   SkipLink,
   SplitView,
   StatCard,
+  StreamedText,
   Switch,
   Tabs,
   Tag,
@@ -335,4 +338,32 @@ describe("theme", () => {
       expect(setAttribute).toHaveBeenCalledWith("data-theme", expected)
     }
   )
+})
+
+describe("StreamedText", () => {
+  it("keeps each line whole for screen readers and hides the chunks", () => {
+    const html = renderToStaticMarkup(<StreamedText lines={["Hello there.", "Again"]} />)
+    expect(html).toContain('<span class="sr-only select-none">Hello there. </span>')
+    expect(html).toContain('<span aria-hidden="true">')
+    expect(html.match(/ui-stream-last/g)).toHaveLength(1)
+  })
+})
+
+describe("CopyButton", () => {
+  it("offers to copy and announces the result", () => {
+    const labels = { copy: "Copy", copied: "Copied", failed: "Failed" }
+    const html = renderToStaticMarkup(<CopyButton text="x" labels={labels} />)
+    expect(html).toContain('type="button"')
+    expect(html).toContain('<span aria-live="polite">Copy</span>')
+  })
+})
+
+describe("Backdrop aurora and PointerGlow", () => {
+  it("are decoration only", () => {
+    const aurora = renderToStaticMarkup(<Backdrop variant="aurora" />)
+    expect(aurora.match(/ui-aurora-scene/g)).toHaveLength(3)
+    expect(aurora).toContain('aria-hidden="true"')
+    expect(renderToStaticMarkup(<Backdrop />)).not.toContain("ui-aurora")
+    expect(renderToStaticMarkup(<PointerGlow />)).toContain('aria-hidden="true"')
+  })
 })

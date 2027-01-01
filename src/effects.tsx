@@ -23,9 +23,28 @@ export function Reveal({ asChild, on = "scroll", delay, className, style, ...pro
   )
 }
 
-export type BackdropProps = Omit<ComponentProps<"div">, "children">
+export type BackdropProps = Omit<ComponentProps<"div">, "children"> & {
+  /** `aurora` is three moods of slowly moving lights that fade into each other. */
+  variant?: "default" | "aurora"
+}
 
-/** Fixed page background: two soft lights of the accent colour on `--ui-bg` (`effects.css`). */
-export function Backdrop({ className, ...props }: BackdropProps) {
-  return <div aria-hidden="true" className={cn("ui-backdrop", className)} {...props} />
+/** Fixed page background of soft lights on `--ui-bg` (`effects.css`). */
+export function Backdrop({ variant = "default", className, ...props }: BackdropProps) {
+  const aurora = variant === "aurora"
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("ui-backdrop", aurora && "ui-aurora", className)}
+      {...props}
+    >
+      {aurora &&
+        [1, 2, 3].map((scene) => (
+          <div key={scene} className="ui-aurora-scene">
+            <i />
+            <i />
+            <i />
+          </div>
+        ))}
+    </div>
+  )
 }
