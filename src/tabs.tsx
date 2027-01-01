@@ -1,5 +1,5 @@
 import { Tabs as TabsPrimitive } from "radix-ui"
-import type { ReactNode } from "react"
+import { useRef, type ReactNode } from "react"
 import { cn } from "./cn"
 
 export type TabItem = {
@@ -45,8 +45,22 @@ export function Tabs(props: TabsProps) {
   // Without a prefix Radix generates matching ids itself.
   const tabId = (id: string) => (idPrefix ? { id: `${idPrefix}-tab-${id}` } : {})
   const panelId = (id: string) => `${idPrefix}-panel-${id}`
+  // Radix reports a press on mousedown and again on focus; each gesture is passed on once.
+  const reported = useRef<string | null>(null)
+  const pressedOpen = useRef(false)
+  const startGesture = (id: string) => {
+    reported.current = selected
+    pressedOpen.current = id === selected
+  }
+  const report = (id: string) => {
+    reported.current = id
+    onSelect(id)
+  }
+  const select = (id: string) => {
+    if (reported.current !== id) report(id)
+  }
   return (
-    <TabsPrimitive.Root value={selected} onValueChange={onSelect} className={className}>
+    <TabsPrimitive.Root value={selected} onValueChange={select} className={className}>
       <TabsPrimitive.List
         aria-label={label}
         className="relative z-1 flex gap-0.5 -mb-px px-2 pb-px overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -58,8 +72,13 @@ export function Tabs(props: TabsProps) {
             {...tabId(item.id)}
             {...(idPrefix ? { "aria-controls": panelId(item.id) } : {})}
             title={item.hint}
-            // Clicking the tab that is open by default reports it too.
-            onClick={() => onSelect(item.id)}
+            onPointerDownCapture={() => startGesture(item.id)}
+            onKeyDownCapture={() => startGesture(item.id)}
+            // Pressing the tab that is already open reports it too.
+            onClick={() => {
+              if (pressedOpen.current || reported.current !== item.id) report(item.id)
+              pressedOpen.current = false
+            }}
             className={TAB}
           >
             {item.marker}
