@@ -4,10 +4,18 @@ import { cn } from "./cn"
 export type TextLinkProps = ComponentProps<"a"> & {
   /** Adds an arrow that says the link leaves the site. */
   external?: boolean
+  /** Said by screen readers after the text of an external link, in the page's language. */
+  externalLabel?: string
 }
 
 /** Accent-coloured link; the underline draws itself on hover and focus. */
-export function TextLink({ external, className, children, ...props }: TextLinkProps) {
+export function TextLink({
+  external,
+  externalLabel,
+  className,
+  children,
+  ...props
+}: TextLinkProps) {
   return (
     <a
       className={cn(
@@ -20,6 +28,7 @@ export function TextLink({ external, className, children, ...props }: TextLinkPr
       {...props}
     >
       {children}
+      {external && externalLabel && <span className="sr-only"> ({externalLabel})</span>}
       {external && <ArrowOut className="ml-1 group-hover/link:translate-x-0.5" />}
     </a>
   )
