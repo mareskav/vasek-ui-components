@@ -1,4 +1,6 @@
+export { Badge, type BadgeProps } from "./badge"
 export { Button, type ButtonProps } from "./button"
+export { Card, type CardProps } from "./card"
 export { cn } from "./cn"
 export { Switch, type SwitchProps } from "./switch"
 export { Tabs, type TabItem, type TabsProps } from "./tabs"
