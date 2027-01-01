@@ -20,6 +20,7 @@ export {
   type SkipLinkProps
 } from "./site-header"
 export { Skeleton, type SkeletonProps } from "./skeleton"
+export { SplitView, type SplitViewProps } from "./split-view"
 export { StatCard, type StatCardProps } from "./stat-card"
 export { Switch, type SwitchProps } from "./switch"
 export { Tabs, type TabItem, type TabsProps } from "./tabs"

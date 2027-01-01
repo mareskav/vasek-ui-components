@@ -1,4 +1,5 @@
-/* Optional motion of Reveal, Backdrop, Skeleton, Typewriter, SiteHeader and ThemeToggle. Everything is CSS.
+/* Optional motion of Reveal, Backdrop, Skeleton, Typewriter, SiteHeader and ThemeToggle, and the
+   geometry of SplitView. Everything is CSS.
    Without this file, without browser support or with reduced motion the content is simply
    there: hidden states exist only inside the animations. */
 
@@ -20,7 +21,45 @@
     radial-gradient(56rem 44rem at 88% 22%, var(--light), transparent 70%);
 }
 
+/* SplitView. --ui-split is the visible share of the front layer; the seam leans by --ui-slant to
+   each side and travels a little further than the view, so both ends are fully open. */
+@property --ui-split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.ui-split {
+  --ui-slant: 3%;
+  --ui-seam: calc(var(--ui-split) + (var(--ui-split) - 50%) * 0.06);
+}
+.ui-split-front {
+  clip-path: polygon(
+    0 0,
+    calc(var(--ui-seam) + var(--ui-slant)) 0,
+    calc(var(--ui-seam) - var(--ui-slant)) 100%,
+    0 100%
+  );
+}
+.ui-split-seam {
+  background: var(--ui-accent);
+  clip-path: polygon(
+    calc(var(--ui-seam) + var(--ui-slant) - 1.5px) 0,
+    calc(var(--ui-seam) + var(--ui-slant) + 1.5px) 0,
+    calc(var(--ui-seam) - var(--ui-slant) + 1.5px) 100%,
+    calc(var(--ui-seam) - var(--ui-slant) - 1.5px) 100%
+  );
+}
+/* The handle stays whole and reachable when the seam is pushed to an edge. */
+.ui-split-handle {
+  left: clamp(1.75rem, var(--ui-seam), 100% - 1.75rem);
+  translate: -50% -50%;
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
+  .ui-split-intro {
+    animation: ui-split 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.5s backwards;
+  }
+
   .ui-backdrop::before {
     animation: ui-drift 18s ease-in-out infinite alternate;
   }
@@ -75,6 +114,12 @@
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 0.35s;
+  }
+}
+
+@keyframes ui-split {
+  from {
+    --ui-split: 100%;
   }
 }
 
